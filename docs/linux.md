@@ -9,7 +9,7 @@ La configuration Linux s'appuie sur Certbot en mode manuel DNS-01, des hooks she
 3. Si le certificat expire dans le seuil configuré, `crontab.sh` journalise le renouvellement puis lance le script indiqué par `CerbotPath`. Sinon, il journalise la date de validité et n'appelle pas Certbot.
 4. `certbot.sh` demande un certificat à Sectigo via Certbot et configure `acme-hook.sh` comme hook d'authentification et de nettoyage.
 5. `acme-hook.sh` crée ou supprime `_acme-challenge.<domaine>` avec le Cloudflare Worker et attend `CoolDownBeforeCheckChallenge` après la création.
-6. Après succès, `certbot.sh` écrit un message dans le journal configuré. La commande cron redémarre ensuite le service défini par `WebServer` si `crontab.sh` s'est terminé sans erreur, qu'un renouvellement ait eu lieu ou non.
+6. Après succès, `certbot.sh` écrit un message dans le journal configuré. La commande cron execute ensuite un ensemble d'argument Shell défini par `ShellArgs` si `crontab.sh` s'est terminé sans erreur, qu'un renouvellement ait eu lieu ou non.
 
 Les requêtes du hook utilisent `POST /dns` pour créer le TXT et `DELETE /dns` pour le supprimer, avec l'en-tête `X-API-Token`.
 Les scripts chargent `config.env`, `secrets.env` et `translation.env` avec des chemins relatifs au répertoire courant. Ils doivent donc être lancés depuis le répertoire contenant les fichiers de configuration. Le hook ne crée pas actuellement de fichier temporaire pour la valeur de validation.
